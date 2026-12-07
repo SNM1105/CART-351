@@ -1,0 +1,654 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b10;
+    color: #e5e7eb;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+main {
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 5rem;
+    letter-spacing: 8px;
+    color: #00ffcc;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #9ca3af;
+    margin-bottom: 40px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+    padding: 15px 35px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ffcc;
+    color: #080b10;
+}
+
+/* Hide inactive screens */
+.hidden {
+    display: none;
+}
+
+/* Questionnaire */
+#questionScreen {
+    width: 100%;
+    max-width: 650px;
+}
+
+#progress {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #00ffcc;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 40px;
+}
+
+#answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.answerBtn {
+    width: 100%;
+    min-height: 90px;
+    padding: 20px;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    text-align: center;
+    border: 1px solid #303840;
+    color: #e5e7eb;
+    background: #101820;
+}
+
+.answerBtn:hover {
+    border-color: #00ffcc;
+    background: #132c2a;
+    color: #00ffcc;
+}
+
+/* Completion screen */
+#completeScreen h1 {
+    font-size: 3rem;
+}
+
+@media (max-width: 500px) {
+    #answers {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Personality report */
+#completeScreen {
+    width: 100%;
+    max-width: 650px;
+    text-align: left;
+}
+
+.systemLabel {
+    color: #00ffcc;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+#personalityName {
+    color: #00ffcc;
+    font-size: 3rem;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+#personalityDescription {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #c5cbd3;
+    margin-bottom: 40px;
+}
+
+.confidenceSection {
+    margin-bottom: 40px;
+}
+
+#confidenceValue {
+    color: #00ffcc;
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.confidenceBar {
+    width: 100%;
+    height: 8px;
+    background: #263d3b;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#confidenceFill {
+    height: 100%;
+    width: 0%;
+    background: #00ffcc;
+    transition: width 1.5s ease;
+}
+
+#saveStatus {
+    font-size: 0.85rem;
+    color: #8a9b9b;
+    margin-bottom: 25px;
+}
+
+#completeScreen button {
+    margin-top: 10px;
+}
+
+/* Collective dashboard */
+#collectiveScreen {
+    width: 100%;
+    max-width: 700px;
+    text-align: left;
+}
+
+#collectiveScreen h2 {
+    font-size: 2.5rem;
+    color: #e5e7eb;
+    margin-bottom: 20px;
+}
+
+#populationChart {
+    margin-top: 40px;
+    margin-bottom: 35px;
+}
+
+.populationItem {
+    margin-bottom: 25px;
+}
+
+.populationLabel {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: #c5cbd3;
+    letter-spacing: 1px;
+}
+
+.populationBar {
+    width: 100%;
+    height: 10px;
+    background: #263d3b;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.populationFill {
+    height: 100%;
+    background: #00ffcc;
+    transition: width 1s ease;
+}
+
+#totalUsers {
+    color: #00ffcc;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+#viewCollective {
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+#backToResults {
+    margin-top: 10px;
+}
+
+/*Algorithmic Deconstruction CSS*/
+
+#deconstructionScreen {
+    width: 100%;
+    max-width: 750px;
+    text-align: left;
+    padding: 40px 25px;
+}
+
+#deconstructionScreen h2 {
+    font-size: 2.5rem;
+    color: #00ffcc;
+    margin-bottom: 20px;
+}
+
+.revealText {
+    font-size: 1.2rem;
+    color: #e5e7eb;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.revealBox {
+    background: #101820;
+    border-left: 3px solid #00ffcc;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.revealBox h3 {
+    color: #00ffcc;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.revealBox p {
+    color: #c5cbd3;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.algorithmControls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+    margin-bottom: 25px;
+}
+
+.algorithmControls button {
+    padding: 12px 20px;
+    font-size: 0.75rem;
+}
+
+#algorithmExplanation {
+    color: #9ca3af;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+#deconstructionChart {
+    margin-bottom: 30px;
+}
+
+#deconstructionTotal {
+    color: #00ffcc;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+/* =====================================
+   DATABASE EXPLORER
+===================================== */
+
+#databaseScreen {
+    width: 100%;
+    max-width: 1000px;
+    text-align: left;
+    padding: 40px 25px;
+}
+
+.filterPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #101820;
+    border: 1px solid #263d3b;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.filterPanel label {
+    color: #00ffcc;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+.filterPanel select {
+    background: #080b10;
+    border: 1px solid #303840;
+    color: #e5e7eb;
+    padding: 14px;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.filterPanel select:focus {
+    outline: 1px solid #00ffcc;
+}
+
+#queryTotal {
+    color: #00ffcc;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+#queryResults {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.databaseCard {
+    background: #101820;
+    border: 1px solid #263d3b;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.databaseCard:hover {
+    border-color: #00ffcc;
+    transform: translateY(-3px);
+}
+
+.databaseCard h3 {
+    color: #00ffcc;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.databaseCard p {
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+}
+
+.subjectLabel {
+    color: #6b7280;
+    font-size: 0.7rem !important;
+    letter-spacing: 2px;
+}
+
+.databaseAnswer {
+    border-bottom: 1px solid #263d3b;
+    padding-bottom: 8px;
+    color: #c5cbd3;
+}
+
+#viewDatabase {
+    margin-bottom: 10px;
+}
+
+#laboratoryScreen {
+    width: 100%;
+    max-width: 800px;
+    text-align: left;
+    padding: 40px 25px;
+}
+
+#laboratoryScreen h2 {
+    color: #00ffcc;
+    font-size: 2.5rem;
+}
+
+.labPanel {
+    background: #101820;
+    border: 1px solid #263d3b;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.labPanel h3 {
+    color: #00ffcc;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.weightControl {
+    margin-bottom: 25px;
+}
+
+.weightHeader {
+    display: flex;
+    justify-content: space-between;
+    color: #c5cbd3;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.weightHeader span {
+    color: #00ffcc;
+    font-family: monospace;
+}
+
+.weightControl input[type="range"] {
+    width: 100%;
+    accent-color: #00ffcc;
+    cursor: pointer;
+}
+
+#labOriginalType {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin-bottom: 15px;
+}
+
+#labNewType {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+#labChangeStatus {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 0;
+}
+
+#labTotal {
+    color: #00ffcc;
+    font-family: monospace;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+#viewLaboratory {
+    margin-bottom: 10px;
+}
+
+#biasReport {
+    background: #101820;
+    border: 1px solid #263d3b;
+    border-left: 3px solid #00ffcc;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+#biasReport:empty {
+    display: none;
+}
+
+#biasReport h3 {
+    color: #00ffcc;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+#biasReport p {
+    font-family: monospace;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   LIVING POPULATION MAP
+===================================== */
+
+#populationMapScreen {
+    width: 100%;
+    max-width: 1100px;
+    padding: 40px 25px;
+    text-align: left;
+}
+
+#populationMapScreen h2 {
+    font-size: 2.8rem;
+    color: #00ffcc;
+    margin-bottom: 20px;
+}
+
+.mapStatus {
+    display: flex;
+    justify-content: space-between;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #00ffcc;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+#mapLive {
+    animation: livePulse 2s infinite;
+}
+
+@keyframes livePulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.mapContainer {
+    position: relative;
+    border: 1px solid #263d3b;
+    background: #080b10;
+    overflow: hidden;
+}
+
+#populationCanvas {
+    display: block;
+    width: 100%;
+    height: 500px;
+}
+
+#particleTooltip {
+    position: absolute;
+    background: #101820;
+    border: 1px solid #00ffcc;
+    padding: 15px;
+    font-family: monospace;
+    font-size: 0.7rem;
+    color: #e5e7eb;
+    line-height: 1.8;
+    white-space: pre-line;
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: 0 0 20px #000000;
+}
+
+#mapLegend {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.mapLegendItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #c5cbd3;
+}
+
+.legendDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.liveBiasRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #263d3b;
+    font-family: monospace;
+    font-size: 0.8rem;
+}
+
+#lastUpdated {
+    color: #6b7280;
+    font-family: monospace;
+    font-size: 0.75rem;
+    margin-bottom: 20px;
+}
+
+#viewPopulationMap {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+
+    #populationCanvas {
+        height: 400px;
+    }
+
+    #mapLegend {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #populationMapScreen h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #mapLive {
+        animation: none;
+    }
+}

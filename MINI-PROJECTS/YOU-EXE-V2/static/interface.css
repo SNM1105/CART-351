@@ -1,0 +1,599 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --background: #080b10;
+    --panel: #101820;
+    --accent: #00ffcc;
+    --border: #263d3b;
+    --muted: #6b7280;
+    --header-height: 65px;
+    --sidebar-width: 245px;
+}
+
+body {
+    display: block;
+    min-height: 100vh;
+    background: var(--background);
+    color: #e5e7eb;
+    font-family: 'Space Grotesk', sans-serif;
+    padding-top: var(--header-height);
+    padding-left: var(--sidebar-width);
+    padding-bottom: 60px;
+}
+
+/* Subtle background grid */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff03 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff03 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Header */
+
+.systemHeader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: #0c1117;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    z-index: 100;
+}
+
+.systemBrand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.systemBrand span {
+    color: var(--accent);
+}
+
+.systemBrand small {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0;
+    margin-left: 10px;
+}
+
+.headerStatus {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+}
+
+.statusDot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+}
+
+#systemClock {
+    font-family: monospace;
+    color: #9ca3af;
+    font-size: 0.8rem;
+}
+
+/* Sidebar */
+
+#systemSidebar {
+    position: fixed;
+    left: 0;
+    top: var(--header-height);
+    bottom: 0;
+    width: var(--sidebar-width);
+    background: #0c1117;
+    border-right: 1px solid var(--border);
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 90;
+}
+
+.sidebarLabel {
+    font-family: monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin: 10px 10px 25px;
+}
+
+.navButton {
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #9ca3af;
+    padding: 15px 12px;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    font-family: inherit;
+}
+
+.navButton span {
+    color: #4b5563;
+    font-family: monospace;
+    margin-right: 8px;
+}
+
+.navButton:hover,
+.navButton.active {
+    background: #00ffcc0b;
+    border-color: var(--border);
+    color: var(--accent);
+    box-shadow: none;
+}
+
+.navButton.active {
+    border-left: 3px solid var(--accent);
+}
+
+.sidebarBottom {
+    margin-top: auto;
+    padding: 20px 10px;
+    border-top: 1px solid var(--border);
+    font-family: monospace;
+    font-size: 0.7rem;
+}
+
+.sidebarBottom p {
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+#sidebarConnection {
+    color: var(--accent);
+}
+
+/* Main content */
+
+body>main {
+    margin: 0 auto;
+    padding: 45px 35px;
+    width: 100%;
+}
+
+body>main:not(.hidden) {
+    animation: screenEnter 0.3s ease-out;
+}
+
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.systemLabel {
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Footer */
+
+.systemFooter {
+    position: fixed;
+    bottom: 0;
+    left: var(--sidebar-width);
+    right: 0;
+    background: #0c1117;
+    border-top: 1px solid var(--border);
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    z-index: 80;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Smaller screens */
+
+@media (max-width: 850px) {
+
+    body {
+        padding-left: 0;
+    }
+
+    #systemSidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px;
+    }
+
+    .navButton {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .sidebarLabel,
+    .sidebarBottom,
+    #systemClock {
+        display: none;
+    }
+
+    .systemFooter {
+        left: 0;
+    }
+
+    body>main {
+        padding: 30px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body>main:not(.hidden) {
+        animation: none;
+    }
+}
+
+/* =====================================
+   CLASSIFICATION SCANNER
+===================================== */
+
+#scanningScreen {
+    max-width: 700px;
+    text-align: center;
+}
+
+#scanningScreen h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+.scanner {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 40px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.scannerRing {
+    position: absolute;
+    border: 1px solid #00ffcc55;
+    border-radius: 50%;
+}
+
+.ringOne {
+    width: 240px;
+    height: 240px;
+    border-top: 3px solid #00ffcc;
+    animation: scannerRotate 4s linear infinite;
+}
+
+.ringTwo {
+    width: 195px;
+    height: 195px;
+    border-right: 3px solid #00ffcc;
+    animation: scannerRotate 3s linear infinite reverse;
+}
+
+.ringThree {
+    width: 150px;
+    height: 150px;
+    border-bottom: 2px solid #00ffcc;
+    animation: scannerRotate 2s linear infinite;
+}
+
+.scannerCore {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 1px solid #00ffcc;
+    background: #00ffcc08;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    font-size: 1.7rem;
+    color: #00ffcc;
+    box-shadow: 0 0 25px #00ffcc22;
+}
+
+.scannerLine {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: #00ffcc;
+    box-shadow: 0 0 15px #00ffcc;
+    animation: scanSweep 2s ease-in-out infinite;
+}
+
+@keyframes scannerRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes scanSweep {
+
+    0%,
+    100% {
+        top: 5%;
+    }
+
+    50% {
+        top: 95%;
+    }
+}
+
+.scanProgress {
+    height: 5px;
+    background: #263d3b;
+    margin-bottom: 25px;
+}
+
+#scanProgressFill {
+    height: 100%;
+    width: 0%;
+    background: #00ffcc;
+    transition: width 0.1s linear;
+}
+
+#scanTerminal {
+    background: #0c1117;
+    border: 1px solid #263d3b;
+    padding: 20px;
+    min-height: 190px;
+    text-align: left;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #00ffcc;
+    line-height: 2;
+}
+
+.scanNotice {
+    color: #6b7280;
+    font-family: monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scannerRing,
+    .scannerLine {
+        animation: none;
+    }
+}
+
+#welcomeScreen {
+    max-width: 950px;
+    text-align: left;
+    padding-top: 100px;
+}
+
+.welcomeBadge {
+    display: inline-block;
+    color: #00ffcc;
+    background: #00ffcc08;
+    border: 1px solid #263d3b;
+    padding: 10px 15px;
+    font-family: monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.heroTitle {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 1;
+    letter-spacing: -5px;
+    margin-bottom: 30px;
+    color: #e5e7eb;
+}
+
+.heroTitle span {
+    color: #00ffcc;
+}
+
+.heroTagline {
+    font-size: 1.6rem;
+    color: #e5e7eb;
+    max-width: 650px;
+    line-height: 1.5;
+}
+
+.heroDescription {
+    color: #9ca3af;
+    max-width: 550px;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.heroStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 40px 0;
+}
+
+.heroStats>div {
+    background: #101820;
+    border: 1px solid #263d3b;
+    padding: 25px 20px;
+}
+
+.heroStats h3 {
+    color: #00ffcc;
+    font-family: monospace;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.heroStats p {
+    color: #6b7280;
+    font-family: monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+#startBtn {
+    padding: 20px 35px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+.heroDisclaimer {
+    color: #9ca3af;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+
+    #welcomeScreen {
+        padding-top: 40px;
+    }
+
+    .heroStats {
+        grid-template-columns: 1fr;
+    }
+
+    .heroTitle {
+        letter-spacing: -2px;
+    }
+}
+
+.sidebarLabel {
+    margin: 25px 12px 12px;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+}
+
+.sidebarLabel:first-child {
+    margin-top: 5px;
+}
+
+.navButton:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.navButton:disabled:hover {
+    background: transparent;
+    border-color: transparent;
+    color: #9ca3af;
+}
+
+.navButton {
+    transition: background 0.2s, color 0.2s;
+}
+
+/* ALGORITHM HISTORY */
+
+#historyScreen {
+    max-width: 1100px;
+    text-align: left;
+}
+
+#historyScreen>h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.historyStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.historyStats p {
+    font-family: monospace;
+    font-size: 0.7rem;
+    color: #9ca3af;
+}
+
+.historyStats h2 {
+    color: #00ffcc;
+    font-size: 2.5rem;
+    margin-top: 15px;
+}
+
+.historyChartContainer {
+    position: relative;
+    height: 350px;
+    margin-top: 25px;
+}
+
+.historyRow {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #263d3b;
+    font-family: monospace;
+    font-size: 0.75rem;
+}
+
+.historyRow span:first-child {
+    color: #6b7280;
+}
+
+#historyLog {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+
+    .historyStats {
+        grid-template-columns: 1fr;
+    }
+
+    .historyRow {
+        grid-template-columns: 1fr 1fr;
+    }
+}

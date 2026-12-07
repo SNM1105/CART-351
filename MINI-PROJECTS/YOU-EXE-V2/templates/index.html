@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOU.EXE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='interface.css') }}">
+</head>
+
+<body>
+<header class="systemHeader">
+
+    <div class="systemBrand">
+        YOU<span>.EXE</span>
+        <small>V.2.0.0</small>
+    </div>
+
+    <div class="headerStatus">
+        <span class="statusDot"></span>
+        SYSTEM ONLINE
+    </div>
+
+    <div id="systemClock"></div>
+
+</header>
+
+<aside id="systemSidebar">
+
+    <p class="sidebarLabel">WORKSPACE</p>
+
+    <button class="navButton active" data-screen="welcomeScreen">
+        <span>01</span> Overview
+    </button>
+
+    <button class="navButton" data-screen="completeScreen" data-requires-result>
+        <span>02</span> Identity Report
+    </button>
+
+    <p class="sidebarLabel">DATA EXPLORATION</p>
+
+    <button class="navButton" data-screen="collectiveScreen">
+        <span>03</span> Collective Analysis
+    </button>
+
+    <button class="navButton" data-screen="populationMapScreen">
+        <span>04</span> Living Population
+    </button>
+
+    <button class="navButton" data-screen="databaseScreen">
+        <span>05</span> Database Explorer
+    </button>
+
+    <button class="navButton" data-screen="historyScreen">
+        <span>06</span> Algorithm History
+    </button>
+
+    <p class="sidebarLabel">EXPERIMENTS</p>
+
+    <button class="navButton" data-screen="laboratoryScreen" data-requires-result>
+        <span>08</span> Algorithm Laboratory
+    </button>
+
+    <button class="navButton" data-screen="deconstructionScreen">
+        <span>09</span> Deconstruction
+    </button>
+
+    <div class="sidebarBottom">
+
+        <p>DATABASE CONNECTION</p>
+
+        <span id="sidebarConnection">
+            CHECKING...
+        </span>
+
+        <p id="sidebarPopulation">
+            -- SUBMISSIONS
+        </p>
+
+    </div>
+
+</aside>
+
+    <body>
+        <!-- Welcome Screen -->
+        <main id="welcomeScreen">
+        
+            <div class="welcomeBadge">
+                EXPERIMENTAL SYSTEM / VERSION 2.0
+            </div>
+        
+            <h1 class="heroTitle">
+                YOU<span>.EXE</span>
+            </h1>
+        
+            <p class="heroTagline">
+                We understand you better than
+                you understand yourself.
+            </p>
+        
+            <p class="heroDescription">
+                Five questions. Four classifications.
+                An ever-evolving algorithm influenced
+                by everyone who came before you.
+            </p>
+        
+            <div class="heroStats">
+        
+                <div>
+                    <h3 id="heroPopulation">--</h3>
+                    <p>SUBMISSIONS</p>
+                </div>
+        
+                <div>
+                    <h3>04</h3>
+                    <p>CLASSIFICATIONS</p>
+                </div>
+        
+                <div>
+                    <h3>02</h3>
+                    <p>ALGORITHM VERSION</p>
+                </div>
+        
+            </div>
+        
+            <button id="startBtn">
+                INITIALIZE ANALYSIS →
+            </button>
+        
+            <p class="heroDisclaimer">
+                An interactive artwork exploring algorithmic
+                bias and data interpretation. Your questionnaire
+                choices are stored and included in collective
+                visualizations. This is not a real psychological
+                assessment.
+            </p>
+        
+        </main>
+
+        <main id="questionScreen" class="hidden">
+        
+            <p id="progress"></p>
+        
+            <h2 id="questionText"></h2>
+        
+            <div id="answers"></div>
+        
+        </main>
+
+        <!-- Completion Screen -->
+        <main id="completeScreen" class="hidden">
+            <p class="systemLabel">YOU.EXE / PERSONALITY REPORT</p>
+        
+            <h3 id="personalityName"></h3>
+        
+            <p id="personalityDescription"></p>
+        
+            <div class="confidenceSection">
+                <p class="systemLabel">ALGORITHMIC CONFIDENCE</p>
+        
+                <h2 id="confidenceValue"></h2>
+        
+                <div class="confidenceBar">
+                    <div id="confidenceFill"></div>
+                </div>
+            </div>
+            
+            <div id="biasReport"></div>
+
+            <p id="saveStatus">Saving your responses...</p>
+
+            <button id="restartBtn">START AGAIN</button>
+        </main>
+
+        <!-- Collective Dashboard -->
+        <main id="collectiveScreen" class="hidden">
+        
+            <p class="systemLabel">
+                YOU.EXE / COLLECTIVE INTELLIGENCE
+            </p>
+        
+            <h2>Population Analysis</h2>
+        
+            <p>
+                Your identity is not unique.
+                You are part of a larger pattern.
+            </p>
+        
+            <div id="populationChart"></div>
+        
+            <p id="totalUsers"></p>
+
+        </main>
+
+        <!-- Algorithm Deconstruction Screen -->
+        <main id="deconstructionScreen" class="hidden">
+        
+            <p class="systemLabel">
+                YOU.EXE / SYSTEM DECONSTRUCTION
+            </p>
+        
+            <h2>THE ALGORITHM IS LYING.</h2>
+        
+            <p class="revealText">
+                Your personality was not discovered.
+                It was assigned.
+            </p>
+        
+            <div class="revealBox">
+            
+                <h3>01 / THE CLASSIFICATION</h3>
+            
+                <p>
+                    Your answers were assigned to fictional personality
+                    categories using rules invented by the creator.
+                    No psychological research validates these categories.
+                </p>
+            
+            </div>
+            
+            <div class="revealBox">
+            
+                <h3>02 / THE CONFIDENCE</h3>
+            
+                <p>
+                    Your confidence percentage was randomly generated
+                    between 85% and 99%. It does not represent accuracy,
+                    certainty, or scientific evidence.
+                </p>
+            
+            </div>
+            
+            <div class="revealBox">
+            
+                <h3>03 / THE FEEDBACK LOOP</h3>
+            
+                <p>
+                    Previous submissions influence future classifications.
+                    Categories that appear more frequently receive
+                    additional scoring points, reinforcing existing
+                    patterns within the dataset.
+                </p>
+            
+            </div>
+            
+            <div class="revealBox">
+            
+                <h3>04 / THE COLLECTION</h3>
+            
+                <p>
+                    Your questionnaire choices are stored in MongoDB
+                    and a server-side JSON file. These records become
+                    part of the collective visualizations and influence
+                    future classifications.
+                </p>
+            
+                <p>
+                    Each submission represents a recorded interaction,
+                    not necessarily a unique individual.
+                </p>
+            
+            </div>
+            
+            <div class="revealBox">
+            
+                <h3>05 / THE EXPERIMENT</h3>
+            
+                <p>
+                    The controls below reinterpret the original dataset
+                    without changing the recorded answers. The Algorithm
+                    Laboratory also allows you to change the importance
+                    of individual questions.
+                </p>
+            
+                <p>
+                    The same data can produce different conclusions
+                    depending on the rules used to interpret it.
+                </p>
+            
+            </div>
+        
+            <div class="algorithmControls">
+                <button id="originalAlgorithm">
+                    ORIGINAL
+                </button>
+        
+                <button id="reverseAlgorithm">
+                    REVERSE
+                </button>
+        
+                <button id="shiftAlgorithm">
+                    SHIFT
+                </button>
+            </div>
+        
+            <p id="algorithmExplanation"></p>
+        
+            <div id="deconstructionChart"></div>
+        
+            <p id="deconstructionTotal"></p>
+
+            <div class="revealBox">
+            
+                <h3>06 / THEORETICAL CONTEXT</h3>
+            
+                <p>
+                    Inspired by Hito Steyerl's exploration of pattern
+                    recognition and misrecognition in A Sea of Data,
+                    YOU.EXE questions whether recognizable patterns
+                    necessarily represent meaningful knowledge.
+                </p>
+            
+                <p>
+                    Mimi Onuoha's The Point of Collection informs
+                    the project's examination of why data is collected,
+                    how it is interpreted, and how collection shapes
+                    the systems that depend upon it.
+                </p>
+            
+            </div>
+        
+        </main>
+
+        <main id="databaseScreen" class="hidden">
+        
+            <p class="systemLabel">
+                YOU.EXE / DATABASE EXPLORER
+            </p>
+        
+            <h2>Explore the Population</h2>
+        
+            <p>
+                Isolate patterns within the collective dataset.
+            </p>
+        
+            <div class="filterPanel">
+        
+                <label for="personalityFilter">
+                    PERSONALITY TYPE
+                </label>
+        
+                <select id="personalityFilter">
+                    <option value="all">All personalities</option>
+                    <option value="observer">Observer</option>
+                    <option value="explorer">Explorer</option>
+                    <option value="architect">Architect</option>
+                    <option value="dreamer">Dreamer</option>
+                </select>
+        
+                <label for="colorFilter">
+                    FAVORITE COLOR
+                </label>
+        
+                <select id="colorFilter">
+                    <option value="all">All colors</option>
+                    <option value="Red">Red</option>
+                    <option value="Blue">Blue</option>
+                    <option value="Green">Green</option>
+                    <option value="Black">Black</option>
+                </select>
+        
+                <button id="executeQuery">
+                    EXECUTE QUERY
+                </button>
+        
+            </div>
+        
+            <p id="queryTotal"></p>
+        
+            <div id="queryResults"></div>
+        
+        </main>
+
+        <!-- Algorithm Laboratory -->
+        <main id="laboratoryScreen" class="hidden">
+        
+            <p class="systemLabel">
+                YOU.EXE / ALGORITHM LABORATORY
+            </p>
+        
+            <h2>Rewrite the Rules.</h2>
+        
+            <p>
+                The data remains the same.
+                The interpretation is yours to control.
+            </p>
+        
+            <div class="labPanel">
+            
+                <h3>QUESTION WEIGHTS</h3>
+            
+                <div id="weightControls"></div>
+            
+                <button id="resetWeights">
+                    RESET WEIGHTS
+                </button>
+            
+            </div>
+        
+            <div class="labPanel">
+            
+                <h3>YOUR RECLASSIFICATION</h3>
+            
+                <p id="labOriginalType"></p>
+            
+                <h2 id="labNewType"></h2>
+            
+                <p id="labChangeStatus"></p>
+            
+            </div>
+        
+            <div class="labPanel">
+            
+                <h3>POPULATION RECLASSIFICATION</h3>
+            
+                <div id="labChart"></div>
+            
+                <p id="labTotal"></p>
+            
+            </div>
+        
+        </main>
+
+        <!-- Living Population Map -->
+        <main id="populationMapScreen" class="hidden">
+        
+            <p class="systemLabel">
+                YOU.EXE / COLLECTIVE NETWORK
+            </p>
+        
+            <h2>Living Population</h2>
+        
+            <p>
+                Every particle represents a recorded submission.
+                Watch the system evolve as new data enters the network.
+            </p>
+        
+            <div class="mapStatus">
+            
+                <span id="mapTotal">
+                    CONNECTING...
+                </span>
+            
+                <span id="mapLive">
+                    ● LIVE
+                </span>
+            
+            </div>
+        
+            <div class="mapContainer">
+            
+                <canvas id="populationCanvas"></canvas>
+            
+                <div id="particleTooltip" class="hidden"></div>
+            
+            </div>
+        
+            <div id="mapLegend"></div>
+        
+            <div class="labPanel">
+            
+                <h3>LIVE ALGORITHM INFLUENCE</h3>
+            
+                <div id="liveBias"></div>
+            
+            </div>
+        
+            <p id="lastUpdated"></p>
+        
+            <button id="refreshMap">
+                REFRESH NETWORK
+            </button>
+        
+        </main>
+
+<main id="scanningScreen" class="hidden">
+
+    <p class="systemLabel">
+        YOU.EXE / CLASSIFICATION ENGINE
+    </p>
+
+    <h2>Analyzing Subject</h2>
+
+    <div class="scanner">
+
+        <div class="scannerRing ringOne"></div>
+
+        <div class="scannerRing ringTwo"></div>
+
+        <div class="scannerRing ringThree"></div>
+
+        <div class="scannerCore">
+            <span id="scanPercentage">0%</span>
+        </div>
+
+        <div class="scannerLine"></div>
+
+    </div>
+
+    <div class="scanProgress">
+        <div id="scanProgressFill"></div>
+    </div>
+
+    <div id="scanTerminal"></div>
+
+    <p class="scanNotice">
+        EXPERIMENTAL CLASSIFICATION SIMULATION
+    </p>
+
+</main>
+
+<main id="historyScreen" class="hidden">
+
+    <p class="systemLabel">
+        YOU.EXE / ALGORITHM HISTORY
+    </p>
+
+    <h2>Evolution of the System</h2>
+
+    <p>
+        Every submission influences future classifications.
+        Explore how the algorithm's bias has evolved.
+    </p>
+
+    <div class="historyStats">
+
+        <div class="labPanel">
+            <p>RECORDED ITERATIONS</p>
+            <h2 id="historyTotal">--</h2>
+        </div>
+
+        <div class="labPanel">
+            <p>ALTERED CLASSIFICATIONS</p>
+            <h2 id="historyChanged">--</h2>
+        </div>
+
+        <div class="labPanel">
+            <p>ALTERATION RATE</p>
+            <h2 id="historyRate">--</h2>
+        </div>
+
+    </div>
+
+    <div class="labPanel">
+
+        <h3>HISTORICAL POPULATION BIAS</h3>
+
+        <div class="historyChartContainer">
+            <canvas id="historyChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="labPanel">
+
+        <h3>SUBMISSION TIMELINE</h3>
+
+        <div id="historyLog"></div>
+
+    </div>
+
+    <button id="refreshHistory">
+        REFRESH HISTORY
+    </button>
+
+</main>
+
+
+        <footer class="systemFooter">
+        
+            <span>YOU.EXE / EXPERIMENTAL CLASSIFICATION SYSTEM</span>
+        
+            <span>CART 351 — 2026</span>
+        
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+        <script src="{{ url_for('static', filename='population.js') }}"></script>
+        <script src="{{ url_for('static', filename='interface.js') }}"></script>
+        <script src="{{ url_for('static', filename='history.js') }}"></script>
+    </body>
+</body>
+
+</html>
